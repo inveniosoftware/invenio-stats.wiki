@@ -30,25 +30,26 @@ High level statistics need to be computed from low level events. This processing
 
 Examples:
 
-Dashboard   | Statistic | CDS | B2SHARE | Zenodo
------------ | --- | --- | --- | ---
-Record      | # page views of the record page () | ASAP | ASAP | ASAP |
-Record      | # download of the record (counting all files download as 1 download) |  | Nice | |
-File        | # downloads per file in the record. | ASAP | ASAP | Medium |
-Collection  | # new records for the entire collection. | Medium | | |
-Collection  | # new submissions for the entire collection. | Medium | | |
-Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | August? | |
-Collection  | # record views for the entire collection | | | Medium |
-Collection  | # file download for the entire collection | | | Medium |
-Collection  | Top uploaders in collection | | | ASAP |
-Collection  | Open access vs closed access | | | ASAP |
-Collection  | World map with where users are coming from | | | Medium |
-User        | # record views for all the users records | | | Medium |
-Circulation | # renewals, loans, overdue... | Medium | | |
-SIP Store   | #/% of SIP packages created, globally or within a ‘collection’
-SIP STORE   | #/%  of records|files sent to AM store
-SIP STORE   | 
-SIP STORE   | 
+Dashboard   | Statistic | CDS | B2SHARE | Zenodo | Archivematica integration |
+----------- | --- | --- | --- | --- | --- |
+Record      | # page views of the record page () | ASAP | ASAP | ASAP | |
+Record      | # download of the record (counting all files download as 1 download) |  | Nice | | |
+File        | # downloads per file in the record. | ASAP | ASAP | Medium | |
+Collection  | # new records for the entire collection. | Medium | | | |
+Collection  | # new submissions for the entire collection. | Medium | | | |
+Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | August? | | |
+Collection  | # record views for the entire collection | | | Medium | |
+Collection  | # file download for the entire collection | | | Medium | |
+Collection  | Top uploaders in collection | | | ASAP | |
+Collection  | Open access vs closed access | | | ASAP | |
+Collection  | World map with where users are coming from | | | Medium | |
+User        | # record views for all the users records | | | Medium | |
+Circulation | # renewals, loans, overdue... | Medium | | | |
+SIP Store   | #/% of SIP packages created, globally or within a ‘collection’ | | | | Low |
+SIP STORE   | #/%  of records/files sent to Archivematica store | | | | Low |
+SIP STORE   | #/% of records with failures reported by Archivematica | | | | Low |
+SIP STORE   | Average delay for the processing of single SIP | | | | Low |
+SIP STORE   | Total used size of the AM store for one Invenio instance / multiple collections ; history of the numbers interesting to preserve to see the evolution of the Archivematica store. | | | | Low |
 
 Note: Collection ~= community
 
@@ -59,6 +60,18 @@ This history would **need to be queried, filtered** so that only a given range i
 New statistics would be added from time to time, but this won't happen very often.
 
 The format of the statistics and event should change very rarely.
+
+<table>
+  <tr>
+    <th>Comments by</th>
+    <td>Comment</td> 
+  </tr>
+  <tr>
+    <th>Archivematica</th>
+    <td>The 3 first SIP Store statistics can be derived direclty from the Archivematica-Invenio table.
+Delay and total size would probably need more logging.</td> 
+  </tr>
+</table>
 
 ## Use cases based on fine grained events
 
@@ -296,4 +309,4 @@ Here is the list of deadlines per project:
 | What | CDS | Zenodo | B2SHARE | Archivematica |
 | --- | --- | --- | --- | --- |
 | invenio-stats alpha | July, a student working on Frontend for statistics for 10 weeks | | End of June | |
-| invenio-stats integrated in service | | Q3 | | |
+| invenio-stats integrated in service | | Q3 | July | Only a nice to Have |
