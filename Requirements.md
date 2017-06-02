@@ -37,7 +37,7 @@ Record      | # download of the record (counting all files download as 1 downloa
 File        | # downloads per file in the record. | ASAP | ASAP | Medium | |
 Collection  | # new records for the entire collection. | Medium | | | |
 Collection  | # new submissions for the entire collection. | Medium | | | |
-Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | August? | | |
+Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | Medium | | |
 Collection  | # record views for the entire collection | | | Medium | |
 Collection  | # file download for the entire collection | | | Medium | |
 Collection  | Top uploaders in collection | | | ASAP | |
