@@ -7,6 +7,8 @@ These requirements where gathered from different Invenio based services, i.e.:
 - CERN Document Server
 - Zenodo
 - Archivematica/SIP Store integration
+- CERN Open Data
+- CERN Analysis Preservation
 
 ## Goal
 
@@ -30,36 +32,37 @@ High level statistics need to be computed from low level events. This processing
 
 Examples:
 
-Dashboard   | Statistic | CDS | B2SHARE | Zenodo | Archivematica integration |
------------ | --- | --- | --- | --- | --- |
-Record      | # page views of the record page () | ASAP | ASAP | ASAP | |
-Record      | # download of the record (counting all files download as 1 download) |  | Nice | | |
-File        | # downloads per file in the record. | ASAP | ASAP | Medium | |
-Collection  | # new records for the entire collection. | Medium | | | |
-Collection  | # new submissions for the entire collection. | Medium | | | |
+Dashboard   | Statistic | CDS | B2SHARE | Zenodo | Archivematica integration | CAP | COD |
+----------- | --- | --- | --- | --- | --- | --- | --- |
+Record      | # page views of a record page | ASAP | ASAP | ASAP | | High | High |
+Record      | # download of a record (counting all files download as 1 download) | | Nice | | | | |
+Record      | # download of a record's metadata for each output format (MARC21, DC...) | | | | | | Medium |
+File        | # downloads per file in the record. | ASAP | ASAP | Medium | | High | High |
+Collection  | # new records for the entire collection. | Medium | | | | | |
+Collection  | # new submissions for the entire collection. | Medium | | | | | |
 Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | Medium | | |
-Collection  | # record views for the entire collection | | | Medium | |
-Collection  | # file download for the entire collection | | | Medium | |
-Collection  | Top uploaders in collection | | | ASAP | |
-Collection  | Open access vs closed access | | | ASAP | |
-Collection  | World map with where users are coming from | | | Medium | |
-User        | # record views for all the users records | | | Medium | |
-Circulation | # renewals, loans, overdue... | Medium | | | |
-SIP Store   | #/% of SIP packages created, globally or within a ‘collection’ | | | | Low |
-SIP STORE   | #/%  of records/files sent to Archivematica store | | | | Low |
-SIP STORE   | #/% of records with failures reported by Archivematica | | | | Low |
-SIP STORE   | Average delay for the processing of single SIP | | | | Low |
-SIP STORE   | Total used size of the AM store for one Invenio instance / multiple collections ; history of the numbers interesting to preserve to see the evolution of the Archivematica store. | | | | Low |
+Collection  | # record views for the entire collection | | | Medium | | Medium | Medium |
+Collection  | # file download for the entire collection | | | Medium | | Medium | Medium |
+Collection  | Top uploaders in collection | | | ASAP | | | |
+Collection  | Open access vs closed access | | | ASAP | | | |
+Collection  | World map with where users are coming from | | | Medium | | | |
+User        | # record views for all the users records | | | Medium | | | |
+Circulation | # renewals, loans, overdue... | Medium | | | | | |
+SIP Store   | #/% of SIP packages created, globally or within a ‘collection’ | | | | Low | | |
+SIP STORE   | #/%  of records/files sent to Archivematica store | | | | Low | | |
+SIP STORE   | #/% of records with failures reported by Archivematica | | | | Low | | |
+SIP STORE   | Average delay for the processing of single SIP | | | | Low | | |
+SIP STORE   | Total used size of the AM store for one Invenio instance / multiple collections ; history of the numbers interesting to preserve to see the evolution of the Archivematica store. | | | | Low | | |
+UI          | #views of every page | | | | | | High |
+Database    | #different fields in all bibliographic records (detecting deprecated fields)  | | | | | | Nice |
 
 Note: Collection ~= community
+
+Note: **CAP and COD are still based on Inveno 2 so statistics are a nice to have**. For them ASAP has been replaced with High.
 
 Some services would need a **history of the statistic**. Example: #File downloads per day/month, since one year, possibly since the beginning.
 
 This history would **need to be queried, filtered** so that only a given range is displayed.
-
-New statistics would be added from time to time, but this won't happen very often.
-
-The format of the statistics and event should change very rarely.
 
 <table>
   <tr>
@@ -72,6 +75,13 @@ The format of the statistics and event should change very rarely.
 Delay and total size would probably need more logging.</td> 
   </tr>
 </table>
+
+### New statistics and formats
+For most services, new statistics would be added from time to time, but this won't happen very often.
+The format of the statistics and event should change very rarely.
+
+For CERN Open Data and CERN Analysis Preservation new statistics could be added at any time but for now at least Kibana is good enough. The goal would be to answer requests on service usage from different administrations.
+
 
 ## Use cases based on fine grained events
 
@@ -114,6 +124,53 @@ Use the statistics to change the ranking of records.
   <tr>
     <th>Needed by</th>
     <td>Zenodo</td> 
+  </tr>
+  <tr>
+    <th>Priority</th>
+    <td>Low</td> 
+  </tr>
+</table>
+
+## Use case: use stats to correct records
+
+Register data which could be used by a module correcting invalid records. (see invenio-checkers).
+
+This is **OUT OF SCOPE**. Of course the registered events could be used by another module.
+ 
+<table>
+  <tr>
+    <th>Needed by</th>
+    <td>CAP (Nice to have)</td> 
+  </tr>
+  <tr>
+    <th>Priority</th>
+    <td>OUT OF SCOPE</td> 
+  </tr>
+</table>
+
+## Use case: alerts based on statistics
+
+Send alerts (ex: emails) when a statistic changes in a predefined way.
+
+<table>
+  <tr>
+    <th>Needed by</th>
+    <td>CAP (nice to have)</td> 
+  </tr>
+  <tr>
+    <th>Priority</th>
+    <td>LOW</td> 
+  </tr>
+</table>
+
+## Use case: custom "page view" definition
+
+Possibility to define what is a "page view"
+
+<table>
+  <tr>
+    <th>Needed by</th>
+    <td>COD</td> 
   </tr>
   <tr>
     <th>Priority</th>
@@ -183,10 +240,12 @@ This would be done as a first approach by custom B2SHARE code, thus not part of 
 
 Statistics would be accessed via Kibana. This is only for administrators.
 
+For CAP and COD Admin/curator will access and then send data to whoever asked for the stats.
+
 <table>
   <tr>
     <th>Needed by</th>
-    <td>CDS</td> 
+    <td>CDS, CAP, COD</td> 
   </tr>
   <tr>
     <th>Priority</th>
@@ -200,24 +259,29 @@ Statistics would be accessed via Kibana. This is only for administrators.
 
 Access to some statistics could be restricted to some users.
 
+CAP and COD: each curator has access to his community’s stats.
+
 <table>
   <tr>
     <th>Needed by</th>
-    <td>CDS</td> 
+    <td>CDS, CAP, COD</td> 
   </tr>
   <tr>
     <th>Priority</th>
-    <td>Blocking for CDS</td> 
+    <td>Blocking for CDS, CAP and COD</td> 
   </tr>
   <tr>
     <th>Comments</th>
     <td>Zenodo and B2SHARE don't need access control for now. Every statistic is public.</td> 
+    <td>Warning from Tibor: publishing openly the statistics encourage users to do SEO.</td> 
   </tr>
 </table>
 
 ## Removing old data
 
 Automatic removal of old events or statistics.
+
+No need for CDS, CAP and COD. Old data is sent to backup storage
 
 <table>
   <tr>
@@ -300,13 +364,19 @@ Amount of data which will be stored:
     <th>Zenodo</th>
     <td>Small - it’s in Piwik</td> 
   </tr>
+  <tr>
+    <th>CAP & COD</th>
+    <td><10GB</td> 
+  </tr>
 </table>
 
 # Deadlines
 
 Here is the list of deadlines per project:
 
-| What | CDS | Zenodo | B2SHARE | Archivematica |
-| --- | --- | --- | --- | --- |
-| invenio-stats alpha | July, a student working on Frontend for statistics for 10 weeks | | End of June | |
-| invenio-stats integrated in service | | Q3 | July | Only a nice to Have |
+CAP and COD are still on Invenio 2 so invenio-stats is only a nice to have.
+
+| What | CDS | Zenodo | B2SHARE | Archivematica | CAP | COD |
+| --- | --- | --- | --- | --- | --- | --- |
+| invenio-stats alpha | July, a student working on Frontend for statistics for 10 weeks | | End of June | | | |
+| invenio-stats integrated in service | | Q3 | July | Only a nice to Have | Nice to have | Nice to Have |
