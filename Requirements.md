@@ -32,7 +32,7 @@ High level statistics need to be computed from low level events. This processing
 
 Examples:
 
-Dashboard   | Statistic | CDS | B2SHARE | Zenodo | Archivematica integration | CAP | COD |
+Dashboard   | Statistic | CDS | B2SHARE | Zenodo | SIP | CAP | COD |
 ----------- | --- | --- | --- | --- | --- | --- | --- |
 Record      | # page views of a record page | ASAP | ASAP | ASAP | | High | High |
 Record      | # download of a record (counting all files download as 1 download) | | Nice | | | | |
