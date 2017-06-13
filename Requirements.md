@@ -32,29 +32,34 @@ High level statistics need to be computed from low level events. This processing
 
 Examples:
 
-Dashboard   | Statistic | CDS | B2SHARE | Zenodo | SIP | CAP | COD |
------------ | --- | --- | --- | --- | --- | --- | --- |
-Record      | # page views of a record page | ASAP | ASAP | ASAP | | High | High |
-Record      | # download of a record (counting all files download as 1 download) | | Nice | | | | |
-Record      | # download of a record's metadata for each output format (MARC21, DC...) | | | | | | Medium |
-File        | # downloads per file in the record. | ASAP | ASAP | Medium | | High | High |
-Collection  | # new records for the entire collection. | Medium | | | | | |
-Collection  | # new submissions for the entire collection. | Medium | | | | | |
+Dashboard   | Statistic | CDS | B2SHARE | Zenodo | CAP | COD |
+----------- | --- | --- | --- | --- | --- | --- |
+Record      | # page views of a record page | ASAP | ASAP | ASAP | High | High |
+Record      | # download of a record (counting all files download as 1 download) | | Nice | | | |
+Record      | # download of a record's metadata for each output format (MARC21, DC...) | | | | | Medium |
+File        | # downloads per file in the record. | ASAP | ASAP | Medium | High | High |
+Collection  | # new records for the entire collection. | Medium | | | | |
+Collection  | # new submissions for the entire collection. | Medium | | | | |
 Collection  | Particular features usage (e.g. # of comments, # of alerts, usage of recommendations, etc.) | Medium | | |
-Collection  | # record views for the entire collection | | | Medium | | Medium | Medium |
-Collection  | # file download for the entire collection | | | Medium | | Medium | Medium |
-Collection  | Top uploaders in collection | | | ASAP | | | |
-Collection  | Open access vs closed access | | | ASAP | | | |
-Collection  | World map with where users are coming from | | | Medium | | | |
-User        | # record views for all the users records | | | Medium | | | |
-Circulation | # renewals, loans, overdue... | Medium | | | | | |
-SIP Store   | #/% of SIP packages created, globally or within a ‘collection’ | | | | Low | | |
-SIP STORE   | #/%  of records/files sent to Archivematica store | | | | Low | | |
-SIP STORE   | #/% of records with failures reported by Archivematica | | | | Low | | |
-SIP STORE   | Average delay for the processing of single SIP | | | | Low | | |
-SIP STORE   | Total used size of the AM store for one Invenio instance / multiple collections ; history of the numbers interesting to preserve to see the evolution of the Archivematica store. | | | | Low | | |
-UI          | #views of every page | | | | | | High |
-Database    | #different fields in all bibliographic records (detecting deprecated fields)  | | | | | | Nice |
+Collection  | # record views for the entire collection | | | Medium | Medium | Medium |
+Collection  | # file download for the entire collection | | | Medium | Medium | Medium |
+Collection  | Top uploaders in collection | | | ASAP | | |
+Collection  | Open access vs closed access | | | ASAP | | |
+Collection  | World map with where users are coming from | | | Medium | | |
+User        | # record views for all the users records | | | Medium | | |
+Circulation | # renewals, loans, overdue... | Medium | | | | |
+UI          | #views of every page | | | | | High |
+Database    | #different fields in all bibliographic records (detecting deprecated fields)  | | | | | Nice |
+
+**SIP store/Archivematica specific**
+
+Dashboard   | Statistic | Archivematica integration/SIP Store |
+----------- | --- | --- |
+SIP STORE   | #/% of SIP packages created, globally or within a ‘collection’ | Low |
+SIP STORE   | #/%  of records/files sent to Archivematica store | Low |
+SIP STORE   | #/% of records with failures reported by Archivematica | Low |
+SIP STORE   | Average delay for the processing of single SIP | Low |
+SIP STORE   | Total used size of the AM store for one Invenio instance / multiple collections ; history of the line numbers interesting to preserve to see the evolution of the Archivematica store. | Low |
 
 Note: Collection ~= community
 
@@ -272,7 +277,10 @@ CAP and COD: each curator has access to his community’s stats.
   </tr>
   <tr>
     <th>Comments</th>
-    <td>Zenodo and B2SHARE don't need access control for now. Every statistic is public.</td> 
+    <td>Zenodo and B2SHARE don't need access control for now. Every statistic is public.</td>
+  </tr>
+  <tr>
+    <th>Comments</th>
     <td>Warning from Tibor: publishing openly the statistics encourage users to do SEO.</td> 
   </tr>
 </table>
